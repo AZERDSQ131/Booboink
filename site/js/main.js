@@ -4,6 +4,7 @@ import { addBoink, addJiggle } from "./counter.js";
 import { countFrame, loadFailed, showLoading } from "./hud.js";
 import { dragging } from "./input.js";
 import { materialFor } from "./look.js";
+import { enableAssets } from "./parts.js";
 import { advance, attach, onBoink, onJiggle } from "./physics.js";
 import { CHRISTMAS, camera, easeZoom, renderer, scene } from "./stage.js";
 import { dress, ornaments, swingBell } from "./christmas.js";
@@ -22,10 +23,13 @@ new GLTFLoader().load(MODEL, (gltf) => {
   scene.add(gltf.scene);
   gltf.scene.updateMatrixWorld(true);
   attach(gltf.scene);
+  const sources = [{ label: "Model", root: gltf.scene }];
   if (CHRISTMAS) {
     dress(gltf.scene);
     scene.add(ornaments);
+    sources.push({ label: "Ornaments", root: ornaments });
   }
+  enableAssets(sources);
   showLoading(1);
   // Studio can start even on a connection that drops while the optional shaders load.
   import("./modes.js").then((module) => {
