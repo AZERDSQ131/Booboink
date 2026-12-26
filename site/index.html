@@ -120,15 +120,15 @@
 <div id="loading"><div></div></div>
 <div id="name" class="chip">Boobies Boink Simulator</div>
 <div id="views">
-<button id="look" class="chip" disabled><span aria-live="polite">Studio</span></button>
-<button id="turn" class="chip" disabled>Turn around</button>
+<button id="look" class="chip" disabled><span data-word="studio" aria-live="polite">Studio</span></button>
+<button id="turn" data-word="turn" class="chip" disabled>Turn around</button>
 </div>
-<div id="update" hidden>Christmas Update!</div>
+<div id="update" data-word="update" hidden>Christmas Update!</div>
 <div id="boinks" class="tag" hidden><b></b>boinks</div>
 <div id="jiggles" class="tag" hidden><b></b>jiggles</div>
 <div id="corner">
-<button id="full" class="chip">Full screen</button>
-<button id="rotate" class="chip">Rotate</button>
+<button id="full" data-word="full" class="chip">Full screen</button>
+<button id="rotate" data-word="rotate" class="chip">Rotate</button>
 <div id="fps" class="chip">-- fps</div>
 </div>
 <div id="zoom">
@@ -142,7 +142,7 @@
 </button>
 <button id="out" class="chip">-</button><button id="in" class="chip">+</button>
 </div>
-<div id="hint">Shake the phone, or drag</div>
+<div id="hint" data-word="hint">Shake the phone, or drag</div>
 <div id="links">
 <button id="privacy" class="chip">Privacy</button>
 <a id="github" class="chip" href="https://github.com/SlimeCodex/Booboink" target="_blank" rel="noopener noreferrer"
@@ -150,10 +150,10 @@
   <img src="github.svg" alt="" width="16" height="16">
 </a>
 <a id="follow" class="chip" href="https://x.com/slimecodex" target="_blank" rel="noopener noreferrer"
-   aria-label="Follow me on X (opens in a new tab)" title="@slimecodex on X">
+   title="@slimecodex on X">
   <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
     <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
-  </svg>Follow me on X
+  </svg><span data-word="follow">Follow me on X</span>
 </a>
 <a id="coffee" class="chip" href="https://buymeacoffee.com/SlimeCodex" target="_blank" rel="noopener noreferrer"
    aria-label="Buy me a coffee (opens in a new tab)" title="Buy me a coffee">
@@ -205,6 +205,8 @@ the page resets both counters.</p>
       + "Reload it. If that does not help, close the browser fully and open it again.";
   }, true);
 </script>
+<!-- On its own and first: main.js waits for three.js, and the words should not. -->
+<script type="module" src="js/words.js"></script>
 <script type="module" src="js/main.js?v=2"></script>
 </body>
 </html>

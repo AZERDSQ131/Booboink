@@ -9,19 +9,21 @@ import { springs } from "./physics.js";
 import { fragmentShader, vertexShader } from "./shaders.js";
 import { fade, thermalCamera } from "./stage.js";
 import { strainGeometry } from "./strain.js";
+import { words } from "./words.js";
 
 const LOOKS = [
-  ["STUDIO", "Studio", ""],
-  ["THERMAL", "Thermal", "#210f46"],
-  ["MESH", "Mesh", "#37404b"],
-  ["XRAY", "X-ray", "#020608"],
-  ["METAL", "Liquid metal", "#454955"],
-  ["BUBBLE", "Soap bubble", "#09091a"],
-  ["JELLY", "Jelly", "#6b1225"],
-  ["STRESS", "Stress map", "#273344"],
-  ["TOUCH", "Touch heat", "#172631"],
+  ["STUDIO", ""],
+  ["THERMAL", "#210f46"],
+  ["MESH", "#37404b"],
+  ["XRAY", "#020608"],
+  ["METAL", "#454955"],
+  ["BUBBLE", "#09091a"],
+  ["JELLY", "#6b1225"],
+  ["STRESS", "#273344"],
+  ["TOUCH", "#172631"],
 ];
 const MODE = Object.fromEntries(LOOKS.map(([name], i) => [name, i]));
+const word = (mode) => LOOKS[mode][0].toLowerCase();
 const HOT_SPEED = 0.45, WARM_RATE = 6, COOL_RATE = 1.2, FLASH_RATE = 5;
 const button = document.getElementById("look"), views = new WeakMap();
 let view, parts, studioLights;
@@ -65,7 +67,7 @@ export function restoreStudio() {
 }
 
 function show(mode) {
-  const [, name, glow] = LOOKS[mode];
+  const glow = LOOKS[mode][1], name = words[word(mode)];
   const studio = mode === MODE.STUDIO;
   uniforms.uMode.value = mode;
   uniforms.uFlash.value = 0;
@@ -96,14 +98,14 @@ function show(mode) {
   document.body.style.setProperty("--glow", glow);
   document.body.classList.toggle("filtered", !studio);
   button.querySelector("span").textContent = name;
-  button.title = "Switch to " + LOOKS[(mode + 1) % LOOKS.length][1];
+  button.title = words.next + words[word((mode + 1) % LOOKS.length)];
   button.setAttribute("aria-label", name + ". " + button.title);
 }
 
 button.addEventListener("click", () => {
   const mode = (uniforms.uMode.value + 1) % LOOKS.length;
   show(mode);
-  if (mode !== MODE.STUDIO) addButton(LOOKS[mode][0].toLowerCase());
+  if (mode !== MODE.STUDIO) addButton(word(mode));
 });
 
 export function flash(hard) {

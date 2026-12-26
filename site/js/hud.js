@@ -3,6 +3,7 @@
 import { addButton } from "./counter.js";
 import { sensor } from "./input.js";
 import { CHRISTMAS, LITE, OFF, lowerQuality, quality, qualityPinned, renderer, zoomBy } from "./stage.js";
+import { words } from "./words.js";
 
 const ZOOM_STEP = 1.3, WHEEL_GAIN = 0.001, NO_SENSOR_AFTER_MS = 4000;
 // Under SLOW_FPS for SLOW_SECONDS in a row, the quality drops a level; under CRAWL_FPS, to the lowest at once.
@@ -10,7 +11,6 @@ const ZOOM_STEP = 1.3, WHEEL_GAIN = 0.001, NO_SENSOR_AFTER_MS = 4000;
 // count: the shaders are still being built.
 const SLOW_FPS = 20, CRAWL_FPS = 8, SLOW_SECONDS = 3, SETTLE_MS = 3000, RELOAD_AFTER_MS = 1500;
 const DEBUG = location.search.includes("debug");
-const NOT_LOADED = "The model did not load. Reload the page.";
 
 const hint = document.getElementById("hint"), fps = document.getElementById("fps");
 const card = document.getElementById("card"), loading = document.getElementById("loading");
@@ -25,14 +25,14 @@ export function countFrame() {
 export function showLoading(fraction) {
   loading.firstElementChild.style.width = `${Math.min(fraction, 1) * 100}%`;
   loading.classList.toggle("done", fraction >= 1);
-  if (fraction >= 1 && hint.textContent === NOT_LOADED) hint.style.opacity = 0;
+  if (fraction >= 1 && hint.textContent === words.notLoaded) hint.style.opacity = 0;
   if (fraction >= 1 && judgeFrom === Infinity) judgeFrom = performance.now() + SETTLE_MS;
 }
 
 export function loadFailed() {
   loading.classList.add("done");
   hint.style.opacity = 1;
-  hint.textContent = NOT_LOADED;
+  hint.textContent = words.notLoaded;
 }
 
 // Zoom is on buttons and the mouse wheel; a pinch would fight with two fingers holding the two sides.
@@ -77,9 +77,9 @@ function goLite(why) {
 // rest of the page carries on. Starting again as ?lite brings it back.
 renderer.domElement.addEventListener("webglcontextlost", () => {
   lost++;
-  if (goLite("The graphics stopped. Starting again with a lighter picture.")) return;
+  if (goLite(words.stopped)) return;
   hint.style.opacity = 1;
-  hint.textContent = "The graphics stopped. Reload the page.";
+  hint.textContent = words.stoppedReload;
 });
 
 const gl = renderer.getContext(), named = gl.getExtension("WEBGL_debug_renderer_info");
@@ -89,7 +89,7 @@ if (gl.isContextLost()) {
   lost++;
   loading.hidden = true;
   hint.style.opacity = 1;
-  hint.textContent = "The graphics did not start. Close the browser fully, then open the page again.";
+  hint.textContent = words.notStarted;
 }
 
 setInterval(() => {
@@ -101,7 +101,7 @@ setInterval(() => {
     slowFor = shown < SLOW_FPS ? slowFor + 1 : 0;
     if (slowFor >= SLOW_SECONDS) {
       slowFor = 0;
-      if (!lowerQuality(shown < CRAWL_FPS) && goLite("Too slow here. Starting again with a lighter picture.")) {
+      if (!lowerQuality(shown < CRAWL_FPS) && goLite(words.tooSlow)) {
         judgeFrom = Infinity;
       }
     }
@@ -118,6 +118,6 @@ setInterval(() => {
     // the message about the lost graphics stays
   } else if (performance.now() > NO_SENSOR_AFTER_MS && sensor.good === 0 && matchMedia("(pointer: coarse)").matches) {
     hint.style.opacity = 1;
-    hint.textContent = "No motion sensor data. Drag instead.";
+    hint.textContent = words.noSensor;
   }
 }, 1000);
